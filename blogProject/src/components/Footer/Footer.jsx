@@ -1,70 +1,96 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Logo from "../Logo";
+import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+
 function Footer() {
   return (
-    <footer className="w-full h-auto mt-8 bg-gray-800 text-gray-300 flex justify-center items-center">
-      <div className=" w-2/3 ">
-        <div className="flex flex-col flex-wrap">
-          {/* <div className="flex justify-center flex-wrap">
-            <div className="mt-3 mr-8">
-              <Logo />
-            </div>
-            <p className="text-white font-medium mt-5 ml-5 ">
-              Hi, i'm Preeti - learning and writing about code.
+    <footer className="w-full h-auto mt-8 bg-gray-900 text-gray-400 flex justify-center items-center">
+      {/* <div className="w-2/3 "> */}
+      <div className="flex flex-col flex-wrap my-8">
+        <div className="flex justify-between gap-15 ">
+          <div className="my-1 flex flex-col  ">
+            <h2 className="text-white font-bold uppercase">Blog</h2>
+            <p className="w-60 text-left">
+              A platform for writers and readers to share ideas, stories and
+              knowledge.
             </p>
+            <ul className="my-2 text-left pl-2 flex gap-6">
+              <li className=" my-1">
+                <Link to={"https://github.com/palpreeti23"}>
+                  <FaGithub />
+                </Link>
+              </li>
+              <li className=" my-1">
+                <Link to={"https://www.linkedin.com/in/preeti-pal-955409236/"}>
+                  <FaLinkedin />
+                </Link>
+              </li>
+              <li className="my-1 ">
+                <Link to={"https://x.com/Palpreeti05"}>
+                  <FaXTwitter />
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="my-1 flex flex-col ">
+            <p className="text-white font-bold">QUICK LINKS</p>
+            <ul className="my-2 ml-4 text-left pl-2 ">
+              <li className=" my-1">
+                <Link to={"/"}>Home</Link>
+              </li>
+              <li className=" my-1">
+                <Link to={"/about"}>About</Link>
+              </li>
+              <li className="my-1 ">
+                <Link to={"/you"}>Blogs</Link>
+              </li>
+              <li className="my-1 ">
+                <Link to={"/you"}>Categories</Link>
+              </li>
+              <li className="my-1 ">
+                <Link to={"/you"}>Profile</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="my-1 flex flex-col  ">
+            <p className="text-white font-bold uppercase">Categories</p>
+            <ul className="my-2 ml-4 text-left pl-2  ">
+              <li className="my-1">Technology</li>
+              <li className="my-1">Travel</li>
+              <li className="my-1">Health</li>
+              <li className="my-1">Music</li>
+              <li className="my-1">Design</li>
+              <li className="my-1">Lifecycle</li>
+            </ul>
+          </div>
+          {/* 
+          <div className="my-1 flex flex-col ">
+            <p className="text-white font-bold px-3">TECH</p>
+            <ul className="my-2 ml-4 text-left pl-2  ">
+              <li className="my-1">React</li>
+              <li className="my-1">Tailwind</li>
+              <li className="my-1">Appwrite</li>
+            </ul>
           </div> */}
 
-          <div className="flex justify-around ">
-            <div className="my-1 flex flex-col mt-4 ">
-              <p className="text-white font-bold">QUICK LINKS</p>
-              <ul className="my-2 ml-4 text-left pl-2 list-disc ">
-                <li className=" my-1">
-                  <Link to={"/"}>Home</Link>
-                </li>
-                <li className=" my-1">
-                  <Link to={"/about"}>About</Link>
-                </li>
-
-                <li className="my-1 ">
-                  <Link to={"/you"}>Profile</Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="my-1 flex flex-col mt-4 ">
-              <p className="text-white font-bold">CONNECT</p>
-              <ul className="my-2 ml-4 text-left pl-2 list-disc ">
-                <li className=" my-1">
-                  <Link to={"https://github.com/palpreeti23"}>Github</Link>
-                </li>
-                <li className=" my-1">
-                  <Link
-                    to={"https://www.linkedin.com/in/preeti-pal-955409236/"}
-                  >
-                    LinkedIn
-                  </Link>
-                </li>
-                <li className="my-1 ">
-                  <Link to={"https://x.com/Palpreeti05"}>X</Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="my-1 flex flex-col mt-4 ">
-              <p className="text-white font-bold px-3">TECH</p>
-              <ul className="my-2 ml-4 text-left pl-2 list-disc ">
-                <li className="my-1">React</li>
-                <li className="my-1">Tailwind</li>
-                <li className="my-1">Appwrite</li>
-              </ul>
-            </div>
-          </div>
-          <div className=" text-white text-center font-medium mx-auto mb-4">
-            <p>&copy; 2025 All Rights Reserved.</p>
+          <div className="my-1 flex flex-col ">
+            <p className="text-white font-bold px-3">For Writers</p>
+            <ul className="my-2 ml-4 text-left pl-2 ">
+              <li className="my-1">Write for us</li>
+              <li className="my-1">Writer guidelines</li>
+              <li className="my-1">Help center</li>
+              <li className="my-1">Terms of use</li>
+            </ul>
           </div>
         </div>
+        <div className=" text-white text-center font-medium mx-auto mb-4">
+          <p>&copy; 2025 All Rights Reserved.</p>
+        </div>
       </div>
+      {/* </div> */}
     </footer>
   );
 }
