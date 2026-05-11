@@ -2,15 +2,23 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Logo from "../Logo";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { FaUserCircle, FaFeatherAlt, FaBookOpen } from "react-icons/fa";
 
 function Footer() {
   return (
     <footer className="w-full h-auto mt-8 bg-gray-900 text-gray-400 flex justify-center items-center">
-      {/* <div className="w-2/3 "> */}
       <div className="flex flex-col flex-wrap my-8">
-        <div className="flex justify-between gap-15 ">
+        <div className="flex justify-around gap-25 ">
           <div className="my-1 flex flex-col  ">
-            <h2 className="text-white font-bold uppercase">Blog</h2>
+            <h2 className="text-white font-bold uppercase flex">
+              <span>
+                <FaFeatherAlt
+                  size={23}
+                  className="text-white bg-purple-700 p-1 rounded-2xl mr-1.5"
+                />
+              </span>
+              <span> Blog</span>
+            </h2>
             <p className="w-60 text-left">
               A platform for writers and readers to share ideas, stories and
               knowledge.
@@ -90,7 +98,6 @@ function Footer() {
           <p>&copy; 2025 All Rights Reserved.</p>
         </div>
       </div>
-      {/* </div> */}
     </footer>
   );
 }
