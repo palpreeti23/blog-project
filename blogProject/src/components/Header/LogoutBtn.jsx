@@ -11,7 +11,7 @@ function LogoutBtn() {
     });
   };
   return (
-    <button onClick={logoutHandler} className="text-gray-950">
+    <button onClick={logoutHandler} className="text-red-600">
       Logout
     </button>
   );
