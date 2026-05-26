@@ -23,7 +23,7 @@ class CommentService {
           userId,
           postId,
           userName,
-        }
+        },
       );
     } catch (error) {
       console.log("appwriteService :: createComment :: error", error);
@@ -49,7 +49,7 @@ class CommentService {
       return await this.database.listDocuments(
         config.appwriteDatabaseId,
         config.appwriteCommentCollectionId,
-        [Query.equal("postId", postId), Query.orderDesc("$createdAt")]
+        [Query.equal("postId", postId), Query.orderDesc("$createdAt")],
       );
     } catch (error) {
       console.log("appwriteService :: getComments :: error", error);
@@ -57,34 +57,18 @@ class CommentService {
     }
   }
 
-  async deleteComments(postId) {
+  async deleteComments(commentId) {
     try {
       return await this.database.deleteDocument(
         config.appwriteDatabaseId,
         config.appwriteCommentCollectionId,
-        postId
+        commentId,
       );
     } catch (error) {
       console.log("appwriteService :: deleteComments :: error", error);
       throw error;
     }
   }
-
-  // async updateComments(postId) {
-  //   try {
-  //     return await this.database.updateDocument(
-  //       config.appwriteDatabaseId,
-  //       config.appwriteCommentCollectionId,
-  //       postId,
-  //       {
-  //         content,
-  //       }
-  //     );
-  //   } catch (error) {
-  //     console.log("appwriteService :: updateComments :: error", error);
-  //     throw error;
-  //   }
-  // }
 
   //likes
 
@@ -93,7 +77,7 @@ class CommentService {
       const res = await this.database.listDocuments(
         config.appwriteDatabaseId,
         config.appwriteLikeCollectionId,
-        [Query.equal("postId", postId), Query.equal("userId", userId)]
+        [Query.equal("postId", postId), Query.equal("userId", userId)],
       );
 
       if (res.documents.length > 0) {
@@ -103,7 +87,7 @@ class CommentService {
           this.database.deleteDocument(
             config.appwriteDatabaseId,
             config.appwriteLikeCollectionId,
-            doc.$id
+            doc.$id,
           );
           return;
         }
@@ -114,7 +98,7 @@ class CommentService {
           doc.$id,
           {
             type,
-          }
+          },
         );
       }
 
@@ -126,7 +110,7 @@ class CommentService {
           type,
           postId,
           userId,
-        }
+        },
       );
     } catch (error) {
       console.log("appwriteService :: toggleLikes :: error", error);
@@ -138,7 +122,7 @@ class CommentService {
     const res = await this.database.listDocuments(
       config.appwriteDatabaseId,
       config.appwriteLikeCollectionId,
-      [Query.equal("postId", postId), Query.equal("type", type)]
+      [Query.equal("postId", postId), Query.equal("type", type)],
     );
     return res.total;
   }

@@ -1,6 +1,7 @@
 import { Client, Account, ID } from "appwrite";
 import config from "../config/config";
 
+console.log("APPWRITE URL:", import.meta.env.VITE_APPWRITE_URL);
 class AuthService {
   client = new Client();
   account;
@@ -18,7 +19,7 @@ class AuthService {
         ID.unique(),
         email,
         password,
-        name
+        name,
       );
       if (userAccount) {
         return this.login({ email, password });

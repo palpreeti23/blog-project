@@ -1,5 +1,6 @@
 import { Client, Databases, Storage, Query, ID } from "appwrite";
 import config from "../config/config";
+import { useSelector } from "react-redux";
 
 class AppwriteService {
   client = new Client();
@@ -16,19 +17,32 @@ class AppwriteService {
 
   //database
 
-  async createPost({ title, content, status, featuredImage, slug, userId }) {
+  async createPost({
+    title,
+    content,
+    status,
+    featuredImage,
+    slug,
+    userId,
+    category,
+    authorName,
+  }) {
     try {
       return await this.database.createDocument(
         config.appwriteDatabaseId,
         config.appwriteCollectionId,
-        slug,
+        ID.unique(),
+
         {
           title,
           content,
           status,
           featuredImage,
           userId,
-        }
+          category,
+          authorName,
+          slug,
+        },
       );
     } catch (error) {
       console.log("appwriteService :: createPost :: error", error);
@@ -36,18 +50,24 @@ class AppwriteService {
     }
   }
 
-  async updatePostData(slug, { title, content, status, featuredImage }) {
+  async updatePostData(
+    slug,
+    { title, content, status, featuredImage, category },
+  ) {
     try {
+      const post = await this.getPost(slug);
       return await this.database.updateDocument(
         config.appwriteDatabaseId,
         config.appwriteCollectionId,
-        slug,
+        post.$id,
         {
           title,
           content,
           status,
           featuredImage,
-        }
+          category,
+          slug,
+        },
       );
     } catch (error) {
       console.log("appwriteService :: updatePostData :: error", error);
@@ -55,15 +75,15 @@ class AppwriteService {
     }
   }
 
-  async getPost(slug) {
+  async getPost(postId) {
     try {
       return await this.database.getDocument(
         config.appwriteDatabaseId,
         config.appwriteCollectionId,
-        slug
+        postId,
       );
     } catch (error) {
-      console.log("appwriteService :: grtPost :: error", error);
+      console.log("appwriteService :: getPost :: error", error);
       throw error;
     }
   }
@@ -73,7 +93,7 @@ class AppwriteService {
       return await this.database.getDocument(
         config.appwriteDatabaseId,
         config.appwriteCollectionId,
-        queries
+        queries,
       );
     } catch (error) {
       console.log("appwriteService :: getPosts :: error", error);
@@ -83,10 +103,11 @@ class AppwriteService {
 
   async deletePostData(slug) {
     try {
+      const post = await this.getPost(slug);
       await this.database.deleteDocument(
         config.appwriteDatabaseId,
         config.appwriteCollectionId,
-        slug
+        post.$id,
       );
       return true;
     } catch (error) {
@@ -111,7 +132,7 @@ class AppwriteService {
       return await this.bucket.createFile(
         config.appwriteBucketId,
         ID.unique(),
-        file
+        file,
       );
     } catch (error) {
       console.log("appwriteService :: uploadFile :: error", error);
