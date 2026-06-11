@@ -9,6 +9,7 @@ import { RouterProvider } from "react-router-dom";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import AllPosts from "./pages/AllPosts";
+import Category from "./pages/Category.jsx";
 import Post from "./pages/Post";
 import { AuthLayout } from "./components";
 import Login from "./pages/Login";
@@ -62,6 +63,14 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "/category",
+        element: (
+          <AuthLayout authentication>
+            <Category />
+          </AuthLayout>
+        ),
+      },
+      {
         path: "/about",
         element: (
           <AuthLayout authentication>
@@ -105,5 +114,5 @@ createRoot(document.getElementById("root")).render(
   <Provider store={store}>
     <RouterProvider router={router} />
     {/* <App /> */}
-  </Provider>
+  </Provider>,
 );

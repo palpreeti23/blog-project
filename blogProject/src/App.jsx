@@ -6,6 +6,7 @@ import authService from "./appwrite/auth";
 import { useDispatch, useSelector } from "react-redux";
 import { login, logout } from "./store/AuthSlice";
 import CoverImage from "./components/CoverImage";
+import MainPostCard from "./components/MainPostCard";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -29,17 +30,16 @@ function App() {
   }, []);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div className="">Loading...</div>;
   }
 
   return (
     <div className="min-h-screen flex flex-col ">
-      {/* <Header /> */}
       <main className="flex-1">
         <Outlet />
       </main>
       <Footer />
-      {/* <CoverImage /> */}
+      {/* <MainPostCard /> */}
     </div>
   );
 }

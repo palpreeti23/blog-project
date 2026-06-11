@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 function AuthLayout({ authentication = true, children }) {
   const authStatus = useSelector((state) => state.auth.status);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
