@@ -10,6 +10,17 @@ import images from "../img/Gemini_Generated_Image_qtfelgqtfelgqtfe.png";
 function PostForm({ post }) {
   const [preview, setPreview] = useState(null);
 
+  const category = [
+    "Technology",
+    "Travel",
+    "Health",
+    "Music",
+    "Design",
+    "Lifestyle",
+    "Business",
+    "Food",
+  ];
+
   const handleImageChange = (e) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -24,6 +35,7 @@ function PostForm({ post }) {
         content: post?.content || "",
         slug: post?.slug || "",
         featuredImage: post?.featuredImage || "",
+        category: post?.category || "",
         status: post?.status || "active",
       },
     });
@@ -35,6 +47,7 @@ function PostForm({ post }) {
         content: post.content,
         slug: post?.slug,
         featuredImage: post.featuredImage,
+        category: post?.category,
       });
     }
   }, [post, reset]);
@@ -57,6 +70,7 @@ function PostForm({ post }) {
       const dbPost = await appwriteService.updatePostData(post.$id, {
         ...data,
         featuredImage: file?.$id,
+        authorName: userData.name,
       });
       if (dbPost) {
         dispatch(updatePost(dbPost));
@@ -71,6 +85,7 @@ function PostForm({ post }) {
         const dbPost = await appwriteService.createPost({
           ...data,
           userId: userData.$id,
+          authorName: userData.name,
         });
 
         if (dbPost) {
@@ -111,7 +126,7 @@ function PostForm({ post }) {
       className="w-full h-auto bg-gray-50 rounded"
     >
       <div className="flex flex-wrap ">
-        <div className="w-2/3  pb-5 pl-2 ">
+        <div className="md:w-2/3 w-full pb-5 pl-2 ">
           <div className="w-[75%] mx-auto mt-5 ">
             <Input
               label="Title"
@@ -140,8 +155,8 @@ function PostForm({ post }) {
           </div>
         </div>
 
-        <div className="w-1/3 pr-5 flex flex-col items-center ">
-          <div className="w-full h-50 my-7">
+        <div className="md:w-1/3 w-[75%] mx-auto pr-5 flex flex-col items-center ">
+          <div className="md:w-full h-50 md:my-7 mt-4 md:mt-0 ">
             {post ? (
               <img
                 src={appwriteService.getFilePreview(post.featuredImage)}
@@ -166,6 +181,23 @@ function PostForm({ post }) {
             {...register("image", { required: true })}
             onChange={handleImageChange}
           />
+
+          <div className="flex flex-col w-full">
+            <label htmlFor="" className="px-2">
+              Category
+            </label>
+            <select
+              className="my-1 w-full bg-white py-3 border border-gray-700 rounded-xl text-lg px-3 text-gray-700"
+              {...register("category", { required: true })}
+            >
+              <option value="">Select Category</option>
+              {category.map((cat, i) => (
+                <option value={cat} key={i}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
 
           <Button
             type="submit"

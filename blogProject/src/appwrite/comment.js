@@ -126,6 +126,25 @@ class CommentService {
     );
     return res.total;
   }
+
+  async getUserReaction({ postId, userId }) {
+    try {
+      const res = await this.database.listDocuments(
+        config.appwriteDatabaseId,
+        config.appwriteLikeCollectionId,
+        [Query.equal("postId", postId), Query.equal("userId", userId)],
+      );
+
+      if (res.documents.length > 0) {
+        return res.documents[0].type;
+      }
+
+      return null;
+    } catch (error) {
+      console.log("appwriteService :: getUserReaction :: error", error);
+      return null;
+    }
+  }
 }
 
 const commentService = new CommentService();

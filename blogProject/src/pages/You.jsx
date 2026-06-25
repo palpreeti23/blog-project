@@ -4,9 +4,9 @@ import { Outlet } from "react-router-dom";
 
 function You() {
   return (
-    <Container>
+    <div className="w-full h-auto rounded-xl">
       <MyPost />
-    </Container>
+    </div>
   );
 }
 

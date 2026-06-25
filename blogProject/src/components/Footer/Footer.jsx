@@ -6,10 +6,10 @@ import { FaUserCircle, FaFeatherAlt, FaBookOpen } from "react-icons/fa";
 
 function Footer() {
   return (
-    <footer className="w-full h-auto mt-8 bg-gray-900 text-gray-400 flex justify-center items-center">
+    <footer className="w-full h-auto mt-8 bg-gray-900 text-gray-400 flex justify-center items-center ">
       <div className="flex flex-col flex-wrap my-8">
-        <div className="flex justify-around gap-25 ">
-          <div className="my-1 flex flex-col  ">
+        <div className="flex justify-around md:gap-25 gap-3 flex-wrap ">
+          <div className="my-1 flex flex-col ">
             <h2 className="text-white font-bold uppercase flex">
               <span>
                 <FaFeatherAlt

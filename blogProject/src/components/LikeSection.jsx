@@ -1,24 +1,27 @@
 import React, { useEffect, useState } from "react";
 import commentService from "../appwrite/comment";
 import { useSelector } from "react-redux";
-import { set } from "react-hook-form";
-import { FaRegHeart } from "react-icons/fa";
-import { FaHeart } from "react-icons/fa";
+import { AiOutlineLike, AiOutlineDislike } from "react-icons/ai";
 
 function LikeSection({ post }) {
   const [like, setLike] = useState(0);
   const [dislike, setDislike] = useState(0);
+  const [userReaction, setUserReaction] = useState(null);
   const userData = useSelector((state) => state.auth.userData);
 
   useEffect(() => {
-    if (!post) {
-      return <p>loading....</p>;
-    }
+    if (!post?.$id || !userData?.$id) return;
     commentService.likeCount({ postId: post.$id, type: "like" }).then(setLike);
     commentService
       .likeCount({ postId: post.$id, type: "dislike" })
       .then(setDislike);
-  }, [post]);
+
+    commentService
+      .getUserReaction({ postId: post.$id, userId: userData.$id })
+      .then(setUserReaction);
+
+    console.log("Effect running");
+  }, [post?.$id]);
 
   const react = async (type) => {
     await commentService.toggleLikes({
@@ -31,28 +34,30 @@ function LikeSection({ post }) {
     setDislike(
       await commentService.likeCount({ postId: post.$id, type: "dislike" }),
     );
+    setUserReaction(
+      await commentService.getUserReaction({
+        postId: post.$id,
+        userId: userData.$id,
+      }),
+    );
   };
 
   return (
-    <div className="inline-flex">
-      <div className="flex justify-between gap-25">
-        <button
-          className={`text-gray-700 cursor-pointer active:text-red-500"`}
-          onClick={() => react("like")}
-        >
-          <i className="fa-solid fa-thumbs-up"></i>
-          {/* <FaHeart /> */}
-          {like}
-        </button>
-        <button
-          className=" text-gray-700 cursor-pointer "
-          onClick={() => react("dislike")}
-        >
-          <i className="fa-solid fa-thumbs-up rotate-180"></i>
-          {/* <FaRegHeart /> */}
-          {dislike}
-        </button>
-      </div>
+    <div className="flex justify-around md:gap-35 gap-5 text-gray-600 ">
+      <button
+        className={` cursor-pointer text-xl flex ${userReaction === "like" ? "text-red-500" : ""}`}
+        onClick={() => react("like")}
+      >
+        <AiOutlineLike className="text-2xl" />
+        <span className="mx-2"> {like}</span>
+      </button>
+      <button
+        className=" cursor-pointer text-xl flex "
+        onClick={() => react("dislike")}
+      >
+        <AiOutlineDislike className="text-2xl mt-1" />
+        <span className="mx-2 mb-1">{dislike}</span>
+      </button>
     </div>
   );
 }

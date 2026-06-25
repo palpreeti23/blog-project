@@ -65,10 +65,11 @@ function Comments() {
   };
 
   return (
-    <div className="w-full h-auto flex flex-col mt-8 z-30 p-4 shadow shadow-gray-500 bg-gray-50 rounded-lg text-gray-600">
+    <div className="w-full h-auto flex flex-col mt-8 z-30 p-4 shadow shadow-gray-300 bg-gray-50 rounded text-gray-600">
       <div className="w-full">
-        <h2 className="font-medium text-xl text-left text-gray-600">
-          COMMENTS
+        <h2 className="font-medium text-xl text-left text-gray-600 flex">
+          <span>COMMENTS</span>
+          <span className="mx-1"> ({comments.length})</span>
         </h2>
         <form onSubmit={handleSubmit(create)}>
           <div className="flex h-20 w-full relative">
@@ -96,33 +97,39 @@ function Comments() {
               comment && userData ? comment.userId === userData.$id : null;
             return (
               <li
-                className="w-full bg-white px-3 py-1 rounded-xl text-medium  text-left mb-2 flex flex-col text-gray-950"
+                className="w-full bg-white px-3 rounded-xl text-medium  text-left mb-2 flex flex-col text-gray-950"
                 key={comment.$id}
               >
-                <div className="flex justify-between">
-                  <p className="text-medium text-gray-700 flex m-0 ">
-                    <span className="pr-1">
+                <div className="flex justify-between items-start">
+                  <div className="flex">
+                    <span className="pr-2 pt-1">
                       <FaUserCircle size={25} />
                     </span>
-                    <span> {comment.userName || "unknown"}</span>
-                    <span className="text-sm text-gray-500 ml-2">
-                      {timeAgo(comment.$createdAt)}
-                    </span>
-                  </p>
+
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium text-gray-800">
+                          {comment.userName || "unknown"}
+                        </span>
+
+                        <span className="text-sm text-gray-500">
+                          {timeAgo(comment.$createdAt)}
+                        </span>
+                      </div>
+
+                      <p className="text-gray-900">{comment.content}</p>
+                    </div>
+                  </div>
 
                   {isAuthor && (
-                    <p className="text-xl ">
-                      <button
-                        onClick={() => deleteCom(comment.$id)}
-                        class="text-gray-400 hover:text-red-600 text-sm"
-                      >
-                        <i class="fa-solid fa-trash"></i>
-                      </button>
-                    </p>
+                    <button
+                      onClick={() => deleteCom(comment.$id)}
+                      className="text-gray-400 hover:text-red-600 text-sm"
+                    >
+                      <i className="fa-solid fa-trash"></i>
+                    </button>
                   )}
                 </div>
-
-                <div className="mx-7">{comment.content}</div>
               </li>
             );
           })}
