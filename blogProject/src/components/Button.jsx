@@ -13,7 +13,7 @@ function Button({
     <button
       type={type}
       onClick={onClick}
-      className={`border border-gray-500 rounded-xl my-3 py-2 px-3 w-full ${bgColor}${className}${textColor}`}
+      className={`border border-gray-500 rounded-xl my-3 py-2 px-3 w-full cursor-pointer ${bgColor}${className}${textColor}`}
       {...props}
     >
       {children}

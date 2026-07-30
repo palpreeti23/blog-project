@@ -174,11 +174,17 @@ function Post() {
                 className={`flex flex-col px-5 py-1 text-sm bg-gray-50 border-gray-200 border shadow-lg shadow-gray-400 text-gray-800
                items-start rounded-sm absolute left-13 top-0 `}
               >
-                <button className="hover:text-blue-600 " onClick={EditPost}>
+                <button
+                  className="hover:text-blue-600 cursor-pointer"
+                  onClick={EditPost}
+                >
                   Edit
                 </button>
 
-                <button className=" hover:text-red-600" onClick={deletePosts}>
+                <button
+                  className=" hover:text-red-600 cursor-pointer"
+                  onClick={deletePosts}
+                >
                   Delete
                 </button>
               </div>
