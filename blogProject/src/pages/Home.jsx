@@ -96,55 +96,123 @@ function Home() {
 
   const featuredPost = FilteredPost[7];
 
+  // return (
+  //   <div className="w-full flex flex-col">
+  //     <div className="w-full h-auto ">
+  //       {featuredPost && <CoverImage {...featuredPost} />}
+  //     </div>
+
+  //     <div className="flex w-full h-auto bg-gray-50 flex-col mt-5">
+  //       <h2 className="text-black font-semibold text-xl px-10 md:px-8">
+  //         Browse by Categories
+  //       </h2>
+  //       <ul className="flex mt-3 flex-wrap justify-center">
+  //         {category.map((cat, i) => {
+  //           const postCount = posts.filter(
+  //             (post) => post.category === cat.name,
+  //           ).length;
+  //           return (
+  //             <Link to={`all-posts?category=${cat.name}`}>
+  //               <li
+  //                 key={i}
+  //                 className={`${cat.bg} flex flex-col border border-gray-200 rounded mr-2 w-36 px-5 py-1`}
+  //               >
+  //                 <span
+  //                   className={`${cat.color} border border-gray-200 w-6 px-0.5`}
+  //                 >
+  //                   {cat.logo}
+  //                 </span>
+  //                 <h2 className="">{cat.name}</h2>
+  //                 <p className="text-gray-600">{postCount} Blogs</p>
+  //               </li>
+  //             </Link>
+  //           );
+  //         })}
+  //       </ul>
+
+  //       <h2 className="px-12 md:px-9 mt-8 flex justify-between">
+  //         <span className="text-xl text-black font-semibold">Latest Blogs</span>
+  //         <Link to={"/all-posts"}>
+  //           <span className="text-purple-500 font-semibold">View all</span>
+  //         </Link>
+  //       </h2>
+  //       <ul className="flex flex-wrap justify-center gap-2">
+  //         {FilteredPost.length === 0 && <p>No Posts Yet....</p>}
+
+  //         {FilteredPost?.slice(0, 4).map((post) => (
+  //           <li key={post.$id} className="mx-1">
+  //             <PostCard {...post} />
+  //           </li>
+  //         ))}
+  //       </ul>
+  //     </div>
+  //   </div>
+  // );
+
   return (
     <div className="w-full flex flex-col">
-      <div className="w-full h-auto ">
+      {/* Featured Post */}
+      <div className="w-full h-auto">
         {featuredPost && <CoverImage {...featuredPost} />}
       </div>
 
-      <div className="flex w-full h-auto bg-gray-50 flex-col mt-5">
-        <h2 className="text-black font-semibold text-xl px-10 md:px-8">
-          Browse by Categories
-        </h2>
-        <ul className="flex mt-3 flex-wrap justify-center">
-          {category.map((cat, i) => {
-            const postCount = posts.filter(
-              (post) => post.category === cat.name,
-            ).length;
-            return (
-              <Link to={`all-posts?category=${cat.name}`}>
-                <li
-                  key={i}
-                  className={`${cat.bg} flex flex-col border border-gray-200 rounded mr-2 w-36 px-5 py-1`}
-                >
-                  <span
-                    className={`${cat.color} border border-gray-200 w-6 px-0.5`}
+      {/* Main Content */}
+      <div className="w-full h-auto bg-gray-50 mt-5 py-5">
+        {/* Browse by Categories */}
+        <div className="w-full max-w-7xl mx-auto px-12 md:px-5">
+          <h2 className="text-black font-semibold text-xl">
+            Browse by Categories
+          </h2>
+
+          <ul className="flex mt-3 flex-wrap justify-center">
+            {category.map((cat) => {
+              const postCount = posts.filter(
+                (post) => post.category === cat.name,
+              ).length;
+
+              return (
+                <Link to={`all-posts?category=${cat.name}`} key={cat.name}>
+                  <li
+                    className={`${cat.bg} flex flex-col border border-gray-200 rounded mr-2 w-36 px-5 py-1`}
                   >
-                    {cat.logo}
-                  </span>
-                  <h2 className="">{cat.name}</h2>
-                  <p className="text-gray-600">{postCount} Blogs</p>
-                </li>
-              </Link>
-            );
-          })}
-        </ul>
+                    <span
+                      className={`${cat.color} border border-gray-200 w-6 px-0.5`}
+                    >
+                      {cat.logo}
+                    </span>
 
-        <h2 className="px-12 md:px-9 mt-8 flex justify-between">
-          <span className="text-xl text-black font-semibold">Latest Blogs</span>
-          <Link to={"/all-posts"}>
-            <span className="text-purple-500 font-semibold">View all</span>
-          </Link>
-        </h2>
-        <ul className="flex flex-wrap justify-center gap-2">
-          {FilteredPost.length === 0 && <p>No Posts Yet....</p>}
+                    <h2>{cat.name}</h2>
 
-          {FilteredPost?.slice(0, 4).map((post) => (
-            <li key={post.$id} className="mx-1">
-              <PostCard {...post} />
-            </li>
-          ))}
-        </ul>
+                    <p className="text-gray-600">{postCount} Blogs</p>
+                  </li>
+                </Link>
+              );
+            })}
+          </ul>
+        </div>
+
+        {/* Latest Blogs */}
+        <div className="w-full max-w-7xl mx-auto px-12 md:px-5">
+          <div className="mt-8 flex justify-between items-center">
+            <h2 className="text-xl text-black font-semibold">Latest Blogs</h2>
+
+            <Link to="/all-posts">
+              <span className="text-purple-500 font-semibold hover:underline">
+                View all
+              </span>
+            </Link>
+          </div>
+
+          <ul className="flex flex-wrap justify-center gap-2 mt-3">
+            {FilteredPost.length === 0 && <p>No Posts Yet....</p>}
+
+            {FilteredPost.slice(0, 4).map((post) => (
+              <li key={post.$id} className="mx-1">
+                <PostCard {...post} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );
