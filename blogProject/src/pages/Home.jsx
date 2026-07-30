@@ -103,10 +103,6 @@ function Home() {
       </div>
 
       <div className="flex w-full h-auto bg-gray-50 flex-col mt-5">
-        {/* <h2 className="text-black font-semibold md:mx-8 mx-15 text-xl">
-          Browse by Categories
-        </h2> */}
-
         <h2 className="text-black font-semibold text-xl px-10 md:px-8">
           Browse by Categories
         </h2>
@@ -134,7 +130,6 @@ function Home() {
           })}
         </ul>
 
-        {/* <h2 className="md:mx-9 mx-16 mt-8 flex justify-between"> */}
         <h2 className="px-12 md:px-9 mt-8 flex justify-between">
           <span className="text-xl text-black font-semibold">Latest Blogs</span>
           <Link to={"/all-posts"}>
