@@ -42,13 +42,13 @@ function CoverImage({
 
           <button
             onClick={() => navigate("/all-posts")}
-            className="md:w-1/3 w-full py-1 rounded bg-purple-700 shadow shadow-gray-600 text-white my-3 font-semibold mr-3 "
+            className="md:w-1/3 w-full py-1 rounded bg-purple-700 shadow shadow-gray-600 text-white my-3 font-semibold mr-3 cursor-pointer "
           >
             Explore Blogs
           </button>
           <button
             onClick={() => navigate("/you/create-post")}
-            className="md:w-1/3 w-full py-1 rounded bg-transparant shadow shadow-gray-500 text-white my-3 font-semibold "
+            className="md:w-1/3 w-full py-1 rounded bg-transparant shadow shadow-gray-500 text-white my-3 font-semibold cursor-pointer"
           >
             Write a Blog
           </button>

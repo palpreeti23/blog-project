@@ -39,8 +39,10 @@ function Category() {
     },
     {
       name: "Music",
+      // image:
+      //   "https://marooush.de/wp-content/uploads/2022/02/dj-placeholder.jpg",
       image:
-        "https://marooush.de/wp-content/uploads/2022/02/dj-placeholder.jpg",
+        "https://img.magnific.com/free-vector/musical-notes-frame-with-text-space_1017-32857.jpg?semt=ais_test_b&w=740&q=80",
     },
     {
       name: "Health",

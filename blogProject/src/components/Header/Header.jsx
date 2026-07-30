@@ -106,15 +106,16 @@ function Header() {
               {authStatus && (
                 <li>
                   <NavLink
-                    className={({ isActive }) =>
-                      isActive ? "text-purple-700" : ""
-                    }
                     to="/you"
+                    className={({ isActive }) =>
+                      isActive
+                        ? "text-purple-700"
+                        : isHomePage
+                          ? "text-white"
+                          : "text-black"
+                    }
                   >
-                    <FaUserCircle
-                      size={30}
-                      className={`pl-2 ${isHomePage ? "text-white" : "text-black"}`}
-                    />
+                    <FaUserCircle size={30} className="pl-2" />
                   </NavLink>
                 </li>
               )}

@@ -123,17 +123,18 @@ function PostForm({ post }) {
   return (
     <form
       onSubmit={handleSubmit(create)}
-      className="w-full h-auto bg-gray-50 rounded"
+      className="w-full h-auto bg-gray-50 rounded px-6 py-5"
     >
-      <div className="flex flex-wrap ">
-        <div className="md:w-2/3 w-full pb-5 pl-2 ">
-          <div className="w-[75%] mx-auto mt-5 ">
+      <div className="flex flex-wrap gap-6">
+        {/* Left Section - 2/3 */}
+        <div className="md:w-[calc(66.666%-12px)] w-full">
+          <div className="w-full max-w-3xl mx-auto">
             <Input
               label="Title"
-              labelClassName="text-gray-800 "
+              labelClassName="text-gray-800"
               type="text"
               placeholder="Enter your title"
-              className="bg-white w-1/2 "
+              className="bg-white w-full"
               {...register("title", { required: true })}
             />
 
@@ -141,7 +142,7 @@ function PostForm({ post }) {
               label="Slug"
               type="text"
               placeholder="See your slug"
-              className="bg-white "
+              className="bg-white"
               {...register("slug", { required: true })}
               onInput={(e) => {
                 setValue("slug", slugTransform(e.currentTarget.value), {
@@ -149,67 +150,74 @@ function PostForm({ post }) {
                 });
               }}
             />
+
             <div className="shadow-lg shadow-gray-400">
               <RTE label="content" name="content" control={control} />
             </div>
           </div>
         </div>
 
-        <div className="md:w-1/3 w-[75%] mx-auto pr-5 flex flex-col items-center ">
-          <div className="md:w-full h-50 md:my-7 mt-4 md:mt-0 ">
-            {post ? (
-              <img
-                src={appwriteService.getFilePreview(post.featuredImage)}
-                className="rounded-lg w-full h-50"
-                alt={post.title}
-              />
-            ) : (
-              <img
-                src={preview || images}
-                alt="Preview"
-                className="h-full w-full rounded-lg object-cover"
-              />
-            )}
-          </div>
+        {/* Right Section - 1/3 */}
+        <div className="md:w-[calc(33.333%-12px)] w-full">
+          <div className="w-full max-w-md mx-auto flex flex-col items-center">
+            <div className="w-full h-50 my-4 md:my-0">
+              {post ? (
+                <img
+                  src={appwriteService.getFilePreview(post.featuredImage)}
+                  className="rounded-lg w-full h-full object-cover"
+                  alt={post.title}
+                />
+              ) : (
+                <img
+                  src={preview || images}
+                  alt="Preview"
+                  className="h-full w-full rounded-lg object-cover"
+                />
+              )}
+            </div>
 
-          <Input
-            label="image"
-            type="file"
-            accept="image/jpeg, image/jpg, imag/svg, image/png, image/gif, image/avif"
-            placeholder="add your image"
-            className="my-1 w-2/3 bg-white"
-            {...register("image", { required: true })}
-            onChange={handleImageChange}
-          />
+            <Input
+              label="image"
+              type="file"
+              accept="image/jpeg, image/jpg, image/svg+xml, image/png, image/gif, image/avif"
+              placeholder="add your image"
+              className="my-2 w-full bg-white"
+              {...register("image", { required: true })}
+              onChange={handleImageChange}
+            />
 
-          <div className="flex flex-col w-full">
-            <label htmlFor="" className="px-2">
-              Category
-            </label>
-            <select
-              className="my-1 w-full bg-white py-3 border border-gray-700 rounded-xl text-lg px-3 text-gray-700"
-              {...register("category", { required: true })}
+            <div className="flex flex-col w-full">
+              <label htmlFor="category" className="px-2">
+                Category
+              </label>
+
+              <select
+                id="category"
+                className="my-2 w-full bg-white py-3 border border-gray-700 rounded-xl text-lg px-3 text-gray-700"
+                {...register("category", { required: true })}
+              >
+                <option value="">Select Category</option>
+
+                {category.map((cat, i) => (
+                  <option value={cat} key={i}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <Button
+              type="submit"
+              bgColor={
+                post
+                  ? "bg-green-500 hover:bg-green-700 active:bg-green-800"
+                  : "bg-blue-400 hover:bg-blue-600 active:bg-blue-800"
+              }
+              className="mt-2 cursor-pointer"
             >
-              <option value="">Select Category</option>
-              {category.map((cat, i) => (
-                <option value={cat} key={i}>
-                  {cat}
-                </option>
-              ))}
-            </select>
+              {post ? "Update" : "Submit"}
+            </Button>
           </div>
-
-          <Button
-            type="submit"
-            bgColor={
-              post
-                ? "bg-green-500 hover:bg-green-700 active:bg-green-800"
-                : "bg-blue-400  hover:bg-blue-600 active:bg-blue-800"
-            }
-            className=""
-          >
-            {post ? "Update" : "Submit"}
-          </Button>
         </div>
       </div>
     </form>

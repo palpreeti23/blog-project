@@ -179,11 +179,11 @@ function MyPost() {
               <div className="flex my-5 gap-3">
                 <button
                   onClick={() => navigate("/you/create-post")}
-                  className="hover:border hover:shadow-xl whitespace-normal md:w-1/3 w-1/2  py-1 rounded text-center bg-purple-500 hover:bg-purple-500 active:bg-purple-700  "
+                  className="hover:border hover:shadow-xl whitespace-normal md:w-1/3 w-1/2  py-1 rounded text-center bg-purple-500 hover:bg-purple-500 active:bg-purple-700 cursor-pointer  "
                 >
                   + Create New Post
                 </button>
-                <LogoutBtn className="md:w-1/3 w-1/2 py-1 rounded border border-gray-400 bg-white hover:shadow-xl" />
+                <LogoutBtn className="md:w-1/3 w-1/2 py-1 rounded border border-gray-400 bg-white hover:shadow-xl cursor-pointer" />
               </div>
             </div>
           </div>
