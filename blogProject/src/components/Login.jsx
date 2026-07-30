@@ -5,7 +5,6 @@ import authService from "../appwrite/auth";
 import { useDispatch } from "react-redux";
 import { login as authLogin } from "../store/AuthSlice";
 import { Link } from "react-router-dom";
-import image from "../img/Gemini_Generated_Image_qtfelgqtfelgqtfe.png";
 
 function Login() {
   const { register, handleSubmit } = useForm();
@@ -20,64 +19,59 @@ function Login() {
   };
 
   return (
-    <div className="flex justify-center items-center mt-10">
-      <div className="flex w-2/3 h-120 ">
-        <div className="w-1/2  ">
-          <img
-            className="w-full h-full rounded-l-xl"
-            src={image}
-            alt="placeholder"
+    <div className="min-h-screen flex items-center justify-center bg-purple-50 px-4">
+      <div className="w-full max-w-md bg-purple-700 rounded-2xl shadow-2xl p-5">
+        <div className="text-center mb-5">
+          <h2 className="text-3xl font-bold text-white">Welcome Back</h2>
+          <p className="text-purple-200 mt-2">
+            Login to continue to your account
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit(login)} className="space-y-2">
+          <Input
+            type="email"
+            // label="Email"
+            labelClassName="text-white"
+            className="text-gray-700 bg-white"
+            placeholder="Enter your email"
+            {...register("email", {
+              required: true,
+              pattern: {
+                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                message: "Invalid email address",
+              },
+            })}
           />
-        </div>
 
-        <div className="w-1/2 h-120 bg-gray-700 rounded-r-xl">
-          <div className="h-auto flex justify-center items-center">
-            <div className="rounded-xl m-4 p-9">
-              <h2 className=" font-medium text-2xl text-white my-2  ">Login</h2>
-              <form onSubmit={handleSubmit(login)} className="">
-                <Input
-                  type="email"
-                  label="Email"
-                  labelClassName="text-white"
-                  className="text-gray-600"
-                  placeholder="Enter your Email"
-                  {...register("email", {
-                    required: true,
-                    pattern: {
-                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                      message: "Invalid email address",
-                    },
-                  })}
-                />
+          <Input
+            type="password"
+            // label="Password"
+            labelClassName="text-white"
+            className="text-gray-700 bg-white"
+            placeholder="Enter your password"
+            {...register("password", {
+              required: true,
+            })}
+          />
 
-                <Input
-                  type="password"
-                  label="Password"
-                  labelClassName="text-white"
-                  className="text-gray-600"
-                  placeholder="Enter your password"
-                  {...register("password", {
-                    required: true,
-                  })}
-                />
+          <Button
+            type="submit"
+            className="w-full text-white font-semibold py-2 rounded-lg shadow-md transition-all duration-200 cursor-pointer"
+            bgColor="bg-purple-500 hover:bg-purple-400 active:bg-purple-600"
+          >
+            Login
+          </Button>
+        </form>
 
-                <Button
-                  type="submit"
-                  className="hover:border hover:shadow-xl "
-                  bgColor="bg-blue-600 hover:bg-blue-500 active:bg-blue-700 "
-                >
-                  Login
-                </Button>
-              </form>
-              <p className="text-white m-1 pr-2 ">
-                Don't have an account?
-                <Link to="/signup">
-                  <span className="ml-1 hover:underline">Signup</span>
-                </Link>
-              </p>
-            </div>
-          </div>
-        </div>
+        <p className="text-center text-purple-100 mt-6">
+          Don't have an account?
+          <Link to="/signup">
+            <span className="ml-1 font-semibold text-white hover:underline cursor-pointer">
+              Signup
+            </span>
+          </Link>
+        </p>
       </div>
     </div>
   );
