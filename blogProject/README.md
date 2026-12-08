@@ -125,6 +125,36 @@ cd client && npm run build    # builds client/dist
 cd ../server && SERVE_CLIENT=true NODE_ENV=production npm start
 ```
 
-Separate hosts (e.g. client on Netlify/Vercel, API on Render/Railway): set
-`VITE_API_URL` on the client, and `CLIENT_URL`, `COOKIE_SAMESITE=none` and
-`NODE_ENV=production` on the server.
+### API on Render
+
+The repository has a Render Blueprint (`render.yaml` at the repo root).
+
+1. In MongoDB Atlas, open **Network Access** and allow `0.0.0.0/0`. Render's
+   free plan has no fixed IP address, so Atlas must accept any address (the
+   database is still protected by its username and password).
+2. In Render, choose **New > Blueprint** and pick this repository.
+3. Fill in `MONGODB_URI`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and
+   `CLOUDINARY_API_SECRET` when asked. `JWT_SECRET` is generated for you.
+4. Deploy. The API is at `https://<service>.onrender.com/api`; check
+   `https://<service>.onrender.com/api/health`.
+
+On the free plan the service sleeps after 15 minutes without traffic, and the
+first request after that takes about a minute.
+
+### Client on Netlify with the API on Render
+
+Let Netlify forward `/api` to Render, so the browser sees one site and the
+login cookie keeps working in every browser (Safari blocks cookies sent
+between two different sites). In `client/public/_redirects`, put the proxy
+rule above the existing line:
+
+```
+/api/*  https://<service>.onrender.com/api/:splat  200
+/*      /index.html  200
+```
+
+Leave `VITE_API_URL` unset, and keep `COOKIE_SAMESITE=lax` on the server.
+
+If the client must call the API directly on another domain instead, set
+`VITE_API_URL` on the client, and `CLIENT_URL` and `COOKIE_SAMESITE=none` on
+the server; logins will then not persist in Safari.

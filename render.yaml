@@ -1,0 +1,38 @@
+# Render Blueprint for the blog API (Express + MongoDB).
+# In Render: New > Blueprint, pick this repository, then fill in the
+# values marked "sync: false" when Render asks for them.
+services:
+  - type: web
+    name: blog-api
+    runtime: node
+    plan: free
+    rootDir: blogProject/server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # Render generates a long random value once and keeps it.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      # Secrets: entered in the Render dashboard, never stored in the repo.
+      - key: MONGODB_URI
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: blog
+      # The frontend calls the API through its own domain (a Netlify proxy
+      # rule), so the login cookie is first-party and "lax" is enough.
+      - key: COOKIE_SAMESITE
+        value: lax
