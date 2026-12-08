@@ -1,0 +1,7 @@
+node_modules
+*.log
+
+# Environment files (secrets). Commit .env.example instead.
+.env
+.env.*
+!.env.example

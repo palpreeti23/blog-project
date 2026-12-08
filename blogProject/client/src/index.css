@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  /* Violet-indigo accent, taken from the night-sky hero image */
+  --color-brand-50: #f4f2ff;
+  --color-brand-100: #ebe7fe;
+  --color-brand-200: #d9d1fd;
+  --color-brand-300: #bcaefb;
+  --color-brand-400: #9a83f6;
+  --color-brand-500: #7c5cef;
+  --color-brand-600: #6a3fe3;
+  --color-brand-700: #5a2fc8;
+  --color-brand-800: #4a28a2;
+  --color-brand-900: #3a2180;
+  --color-brand-950: #1e1245;
+}
+
+/* One page width for every section, so all edges line up with the header. */
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-8;
+  }
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-slate-50);
+  color: var(--color-slate-800);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-brand-200);
+  color: var(--color-slate-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+/* Hide scrollbars everywhere; pages still scroll with wheel, touch and keys. */
+* {
+  scrollbar-width: none; /* Firefox, and Chrome/Edge 121+ */
+  -ms-overflow-style: none; /* old Edge */
+}
+*::-webkit-scrollbar {
+  display: none; /* Safari, older Chrome */
+}
+
+/* ---------- Article body typography ---------- */
+.post-content p {
+  margin: 0 0 1.4em;
+}
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  font-family: var(--font-display);
+  color: var(--color-slate-900);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 1.8em 0 0.6em;
+}
+.post-content h1 {
+  font-size: 2rem;
+}
+.post-content h2 {
+  font-size: 1.6rem;
+}
+.post-content h3 {
+  font-size: 1.3rem;
+}
+.post-content a {
+  color: var(--color-brand-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-content ul,
+.post-content ol {
+  margin: 0 0 1.4em;
+  padding-left: 1.5em;
+}
+.post-content ul {
+  list-style: disc;
+}
+.post-content ol {
+  list-style: decimal;
+}
+.post-content li {
+  margin: 0.35em 0;
+}
+.post-content blockquote {
+  border-left: 3px solid var(--color-brand-500);
+  padding: 0.25em 0 0.25em 1.25em;
+  margin: 1.6em 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2em;
+  color: var(--color-slate-700);
+}
+.post-content img {
+  border-radius: 1rem;
+  margin: 1.6em 0;
+  max-width: 100%;
+  height: auto;
+}
+.post-content code {
+  background: var(--color-slate-100);
+  padding: 0.15em 0.4em;
+  border-radius: 0.375rem;
+  font-size: 0.9em;
+}
+.post-content pre {
+  background: var(--color-slate-900);
+  color: var(--color-slate-100);
+  padding: 1.1em 1.25em;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 1.6em 0;
+}
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6em 0;
+}
+.post-content th,
+.post-content td {
+  border: 1px solid var(--color-slate-200);
+  padding: 0.5em 0.75em;
+}
+
+.pacifico-regular {
+  font-family: "Pacifico", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.dancing-script {
+  font-family: "Dancing Script", cursive;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
